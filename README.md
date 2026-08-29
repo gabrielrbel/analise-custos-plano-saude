@@ -1,32 +1,32 @@
-# 🏥 Análise de Custos de Planos de Saúde — SQL
+# Análise de Custos de Planos de Saúde — SQL
 
 Projeto de portfólio em **SQL puro**, com modelagem de dados do zero, para identificar os fatores associados ao maior custo de beneficiários de uma seguradora de saúde.
 
 ---
 
-## 📌 Contexto e Problema de Negócio
+## Contexto e Problema de Negócio
 
 Uma seguradora de saúde nos Estados Unidos deseja entender **quais características de seus beneficiários estão associadas a maiores custos**, para orientar decisões de precificação de planos e priorizar programas de prevenção em saúde.
 
 Este projeto simula essa demanda: a partir de uma base pública, foram formuladas **5 perguntas de negócio**, transformadas em **hipóteses testáveis** e validadas com consultas SQL.
 
-## 🎯 Objetivo do Projeto
+## Objetivo do Projeto
 
 Praticar, do zero, os conceitos de **modelagem dimensional (fato-dimensão)** e consultas em **SQL**, unindo conhecimento clínico (fisioterapia) com habilidades técnicas de análise de dados em saúde.
 
-## 🗂️ Fonte de Dados
+## Fonte de Dados
 
 - **Base:** [Medical Cost Personal Dataset](https://www.kaggle.com/datasets/mirichoi0218/insurance) (Kaggle)
 - **Volume:** 1.338 registros de beneficiários
 - **Colunas originais:** idade, sexo, IMC, nº de filhos, tabagismo, região, custo do plano
 
-## 🛠️ Stack Utilizada
+## Stack Utilizada
 
 - **SQLite** — banco de dados
 - **DB Browser for SQLite** — desenvolvimento e execução das queries
 - **SQL** — DDL, DML, `CASE WHEN`, `JOIN`, `GROUP BY`, `VIEW`
 
-## 🧱 Modelagem de Dados (Star Schema)
+## Modelagem de Dados (Star Schema)
 
 ```
 raw_insurance (staging - dado bruto)
@@ -58,7 +58,7 @@ raw_insurance (staging - dado bruto)
 7. Formulação de 5 perguntas de negócio → hipóteses → validação via SQL
 8. Criação de `VIEW`s reutilizáveis para cada análise
 
-## 📊 Principais Resultados
+## Principais Resultados
 
 | # | Pergunta de negócio | Resultado |
 |---|---|---|
@@ -70,9 +70,9 @@ raw_insurance (staging - dado bruto)
 
 **Achado central:** o **tabagismo é o fator isolado de maior impacto no custo** — um beneficiário fumante com peso normal chega a custar mais que um não-fumante com obesidade grave (Classe III).
 
-📄 Relatório completo, com todas as queries e resultados detalhados: [`Projeto_SQL_Custos_Plano_Saude.docx`](./Projeto_SQL_Custos_Plano_Saude.docx)
+Relatório completo, com todas as queries e resultados detalhados: [`Projeto_SQL_Custos_Plano_Saude.docx`](./Projeto_SQL_Custos_Plano_Saude.docx)
 
-## 📁 Estrutura do Repositório
+## Estrutura do Repositório
 
 ```
 ├── README.md
@@ -87,14 +87,14 @@ raw_insurance (staging - dado bruto)
 └── Projeto_SQL_Custos_Plano_Saude.docx  # relatório completo
 ```
 
-## ▶️ Como Reproduzir
+## Como Reproduzir
 
 1. Baixe o [DB Browser for SQLite](https://sqlitebrowser.org/)
 2. Abra o arquivo `insurance.db` neste repositório
 3. Vá em **Execute SQL** e explore as tabelas (`dim_beneficiario`, `fato_custos`) e as views (`vw_custo_por_regiao`, etc.)
 4. Os scripts em `/sql` documentam cada etapa do processo, do zero
 
-## 🧠 Principais Aprendizados Técnicos
+## Principais Aprendizados Técnicos
 
 - Modelagem dimensional (fato x dimensão) e critério para distinguir medida de atributo descritivo
 - Particularidades de sintaxe do SQLite (`INTEGER PRIMARY KEY`, `FOREIGN KEY` inline)
